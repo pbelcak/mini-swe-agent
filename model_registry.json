@@ -1,0 +1,9 @@
+{
+  "nvidia_nim/azure/anthropic/claude-opus-4-5": {
+    "max_tokens": 8192,
+    "input_cost_per_token": 0.000005,
+    "output_cost_per_token": 0.000025,
+    "litellm_provider": "nvidia_nim",
+    "mode": "chat"
+  }
+}

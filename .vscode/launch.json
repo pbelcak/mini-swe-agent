@@ -1,0 +1,34 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "SWE-bench Verified (NVIDIA)",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "minisweagent.run.benchmarks.swebench",
+            "args": [
+                "--subset", "verified",
+                "--split", "test",
+                "-w", "8",
+                "-o", "${workspaceFolder}/results",
+                "--environment-class", "docker",
+                "--redo-existing",
+                "--slice", "0:20",
+                "-c", "swebench.yaml",
+                "-c", "model.model_name=nvidia_nim/azure/anthropic/claude-opus-4-5",
+                "-c", "model.model_kwargs.api_base=https://inference-api.nvidia.com",
+                "-c", "model.model_kwargs.api_key=sk-J3iukGmcfYCz593rAS0q4A",
+                "-c", "model.litellm_model_registry=${workspaceFolder}/model_registry.json",
+                "-c", "agent.step_limit=300",
+                "-c", "agent.cost_limit=3"
+            ],
+            "envFile": "${workspaceFolder}/.env",
+            "env": {
+                "MSWEA_COST_TRACKING": "ignore_errors"
+            },
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "justMyCode": false
+        }
+    ]
+}
