@@ -113,7 +113,7 @@ agent:
   cost_limit: 3.
 
 environment:
-  cwd: "/testbed"
+  cwd: "./testbed/"
   timeout: 60
   interpreter: ["bash", "-c"]
   env:
